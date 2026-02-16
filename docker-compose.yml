@@ -5,49 +5,29 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: motoliango-app
+    container_name: ami-ung
     working_dir: /var/www/html
     volumes:
-      - /var/www/motoliango-digital:/var/www/html
+      - /var/www/ami-ung:/var/www/html
     environment:
-      APP_ENV: ${APP_ENV:-local}
-      APP_DEBUG: ${APP_DEBUG:-true}
-      APP_URL: ${APP_URL:-http://localhost}
-      DB_CONNECTION: mysql
-      DB_HOST: mysql
-      DB_PORT: 3306
-      DB_DATABASE: ${DB_DATABASE:-MOTOLIANGO}
-      DB_USERNAME: ${DB_USERNAME:-root}
-      DB_PASSWORD: ${DB_PASSWORD:-}
+      APP_ENV: ${APP_ENV:-production}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+
+      DB_CONNECTION: ${DB_CONNECTION:-mysql}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+
       SESSION_DRIVER: ${SESSION_DRIVER:-database}
       QUEUE_CONNECTION: ${QUEUE_CONNECTION:-database}
     ports:
-      - "9000:9000"
-    depends_on:
-      - mysql
-    networks:
-      - appnet
-
-  mysql:
-    image: mysql:8.0
-    container_name: motoliango-mysql
-    restart: unless-stopped
-    environment:
-      MYSQL_DATABASE: ${DB_DATABASE:-MOTOLIANGO}
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-}
-      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
-    ports:
-      - "3306:3306"
-    volumes:
-      - db_data:/var/lib/mysql
-    command: ["--default-authentication-plugin=mysql_native_password", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+      - "3000:3000"
     networks:
       - appnet
 
 networks:
   appnet:
     driver: bridge
-
-volumes:
-  db_data:
-    driver: local
